@@ -1,0 +1,19 @@
+# Run explicitly with both files; never installed into the production image.
+services:
+  tests:
+    profiles: [test]
+    build:
+      context: ./backend
+      target: test
+    environment:
+      DATABASE_URL: postgresql+psycopg://arch:${POSTGRES_PASSWORD:-arch_local}@postgres:5432/arch
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-arch_local_password}
+      LLM_PROVIDER: none
+      PYTHONPATH: /workspace
+    working_dir: /workspace
+    volumes: ["./backend:/workspace"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      neo4j: {condition: service_healthy}
+    command: [python, -m, pytest, --cov=app, --cov-report=term-missing, --cov-report=xml:coverage.xml, --cov-fail-under=80, -q]

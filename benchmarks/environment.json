@@ -1,0 +1,22 @@
+{
+  "recorded_date": "2026-12-19",
+  "host": "Windows, Docker Desktop Linux containers",
+  "docker_cpus_visible": 16,
+  "docker_memory_bytes": 7899844608,
+  "backend_cpu_limit": 2,
+  "backend_memory_limit_bytes": 1073741824,
+  "neo4j_heap_max": "512m",
+  "neo4j_pagecache": "256m",
+  "max_repo_bytes": 100000000,
+  "max_files": 3000,
+  "max_file_bytes": 500000,
+  "clone_timeout_seconds": 90,
+  "max_jobs": 2,
+  "benchmark_concurrency": 1,
+  "llm_configured": "ollama",
+  "llm_service_running": false,
+  "llm_timeout_seconds": 20,
+  "expected_summary_mode": "rule-based fallback after bounded provider retries",
+  "backend_image_manifest": "sha256:8d4a3b28d301ad440dc2d4584e4acea97dcaf1d61797129c6e82ef66d2aa2c6b",
+  "notes": "Measurements include unavailable-provider handling. No controlled cold-cache clearing. Source revisions and actual providers are stored per sample in results.json."
+}

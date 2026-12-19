@@ -1,0 +1,72 @@
+[
+  {
+    "name": "python_relative_alias",
+    "files": {"pkg/a.py": "from .b import work as run\ndef start():\n    run()\n", "pkg/b.py": "def work():\n    pass\n"},
+    "edges": [["IMPORTS", "pkg/a.py", "pkg/b.py"], ["CALLS", "pkg/a.py::start", "pkg/b.py::work"]]
+  },
+  {
+    "name": "python_dotted_module",
+    "files": {"main.py": "import pkg.worker\ndef start():\n    pkg.worker.run()\n", "pkg/__init__.py": "", "pkg/worker.py": "def run():\n    pass\n"},
+    "edges": [["IMPORTS", "main.py", "pkg/worker.py"], ["CALLS", "main.py::start", "pkg/worker.py::run"]]
+  },
+  {
+    "name": "python_module_from_package",
+    "files": {"pkg/main.py": "from . import worker\ndef start():\n    worker.run()\n", "pkg/worker.py": "def run():\n    pass\n"},
+    "edges": [["IMPORTS", "pkg/main.py", "pkg/worker.py"], ["CALLS", "pkg/main.py::start", "pkg/worker.py::run"]]
+  },
+  {
+    "name": "python_duplicate_lexical_scopes",
+    "files": {"main.py": "def left():\n    def run():\n        pass\n    run()\ndef right():\n    def run():\n        pass\n    run()\n"},
+    "edges": [["CALLS", "main.py::left", "main.py::left.run"], ["CALLS", "main.py::right", "main.py::right.run"]]
+  },
+  {
+    "name": "python_no_nested_leak",
+    "files": {"main.py": "def outer():\n    def hidden():\n        pass\ndef outside():\n    hidden()\n"},
+    "edges": []
+  },
+  {
+    "name": "python_parameter_shadow",
+    "files": {"main.py": "def callback():\n    pass\ndef run(callback):\n    callback()\n"},
+    "edges": []
+  },
+  {
+    "name": "python_local_import_does_not_leak",
+    "files": {"main.py": "def inside():\n    from worker import run\n    run()\ndef outside():\n    run()\n", "worker.py": "def run():\n    pass\n"},
+    "edges": [["IMPORTS", "main.py", "worker.py"], ["CALLS", "main.py::inside", "worker.py::run"]]
+  },
+  {
+    "name": "python_ambiguous_definitions",
+    "files": {"main.py": "def run():\n    pass\ndef run():\n    pass\ndef caller():\n    run()\n"},
+    "edges": []
+  },
+  {
+    "name": "typescript_named_alias",
+    "files": {"main.ts": "import {run as execute} from './worker'; export function start(){ execute(); }", "worker.ts": "export function run() {}"},
+    "edges": [["IMPORTS", "main.ts", "worker.ts"], ["CALLS", "main.ts::start", "worker.ts::run"]]
+  },
+  {
+    "name": "javascript_namespace",
+    "files": {"main.js": "import * as worker from './worker.js'; function start(){worker.run();}", "worker.js": "export function run() {}"},
+    "edges": [["IMPORTS", "main.js", "worker.js"], ["CALLS", "main.js::start", "worker.js::run"]]
+  },
+  {
+    "name": "javascript_parameter_shadow",
+    "files": {"main.js": "function callback() {} function run(callback) { callback(); }"},
+    "edges": []
+  },
+  {
+    "name": "malformed_python",
+    "files": {"broken.py": "def run(:\n invalid"},
+    "edges": []
+  },
+  {
+    "name": "malformed_javascript",
+    "files": {"broken.js": "function run( {"},
+    "edges": []
+  },
+  {
+    "name": "unsupported_dynamic_dispatch",
+    "files": {"main.py": "def run():\n    pass\ndef caller(obj, method):\n    getattr(obj, method)()\n"},
+    "edges": []
+  }
+]
